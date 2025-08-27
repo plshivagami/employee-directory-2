@@ -13,3 +13,20 @@ const employees = [
 
 /* WARNING: this must remain the default export in order for the tests to work! */
 export default employees;
+// Get all employees
+export function getEmployees() {
+  return employees;
+}
+
+// Get employee by ID
+export function getEmployeeById(id) {
+  return employees.find((emp) => emp.id === Number(id));
+}
+
+// Add a new employee
+export function addEmployee(name) {
+  const id = employees.length ? employees[employees.length - 1].id + 1 : 1;
+  const newEmployee = { id, name };
+  employees.push(newEmployee);
+  return newEmployee;
+}
